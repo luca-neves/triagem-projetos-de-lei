@@ -3,4 +3,3 @@ __pycache__/
 .pytest_cache/
 dados/paginas/
 site/conferencia/
-dados/*_classico.parquet

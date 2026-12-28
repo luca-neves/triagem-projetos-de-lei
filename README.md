@@ -63,7 +63,7 @@ python testes/conferir.py --sabotar           # refaz 80 números em SQL
 python testes/test_pagina.py                  # a página decide igual ao Python nos 5.990 projetos
 ```
 
-Os dados e as respostas dos LLMs já estão no repositório. Para refazer: `python -m triagem.coletar` e `python -m triagem.llm claude claude-sonnet-5-6`.
+Os dados, as previsões do modelo simples e as respostas dos LLMs já estão no repositório. Treinar de novo em outra máquina pode trocar o tema de um ou outro projeto e mexer na última casa. Para refazer: `python -m triagem.coletar` e `python -m triagem.llm claude claude-sonnet-5-6`.
 
 ## Limites
 
