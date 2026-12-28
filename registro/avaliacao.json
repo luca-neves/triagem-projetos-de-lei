@@ -1,0 +1,395 @@
+{
+ "prova": {
+  "projetos": 5990,
+  "de": "2026-01-02",
+  "ate": "2026-12-22",
+  "f1": 0.6741851451807611,
+  "intervalo": [
+   0.6681506077294006,
+   0.6799289568898745
+  ],
+  "macro": 0.5844131856290737,
+  "por_tema": {
+   "Direitos Humanos e Minorias": {
+    "projetos": 2442,
+    "f1": 0.7727177334732424
+   },
+   "Saúde": {
+    "projetos": 1270,
+    "f1": 0.7626728110599078
+   },
+   "Administração Pública": {
+    "projetos": 1229,
+    "f1": 0.5752808988764045
+   },
+   "Finanças Públicas e Orçamento": {
+    "projetos": 892,
+    "f1": 0.5822637106184364
+   },
+   "Direito Penal e Processual Penal": {
+    "projetos": 847,
+    "f1": 0.8091603053435115
+   },
+   "Trabalho e Emprego": {
+    "projetos": 791,
+    "f1": 0.7272727272727273
+   },
+   "Defesa e Segurança": {
+    "projetos": 781,
+    "f1": 0.6030150753768844
+   },
+   "Educação": {
+    "projetos": 585,
+    "f1": 0.8339100346020761
+   },
+   "Meio Ambiente e Desenvolvimento Sustentável": {
+    "projetos": 575,
+    "f1": 0.7435897435897436
+   },
+   "Indústria, Comércio e Serviços": {
+    "projetos": 573,
+    "f1": 0.4887005649717514
+   },
+   "Direito e Defesa do Consumidor": {
+    "projetos": 513,
+    "f1": 0.6519742883379247
+   },
+   "Viação, Transporte e Mobilidade": {
+    "projetos": 473,
+    "f1": 0.8064516129032258
+   },
+   "Economia": {
+    "projetos": 434,
+    "f1": 0.5208163265306123
+   },
+   "Homenagens e Datas Comemorativas": {
+    "projetos": 394,
+    "f1": 0.9058064516129032
+   },
+   "Cidades e Desenvolvimento Urbano": {
+    "projetos": 386,
+    "f1": 0.4552319309600863
+   },
+   "Comunicações": {
+    "projetos": 375,
+    "f1": 0.5993189557321226
+   },
+   "Ciência, Tecnologia e Inovação": {
+    "projetos": 366,
+    "f1": 0.5539452495974235
+   },
+   "Previdência e Assistência Social": {
+    "projetos": 343,
+    "f1": 0.6177847113884556
+   },
+   "Direito Civil e Processual Civil": {
+    "projetos": 336,
+    "f1": 0.6211340206185567
+   },
+   "Agricultura, Pecuária, Pesca e Extrativismo": {
+    "projetos": 265,
+    "f1": 0.6358792184724689
+   },
+   "Arte, Cultura e Religião": {
+    "projetos": 250,
+    "f1": 0.6666666666666666
+   },
+   "Esporte e Lazer": {
+    "projetos": 207,
+    "f1": 0.7731481481481481
+   },
+   "Energia, Recursos Hídricos e Minerais": {
+    "projetos": 185,
+    "f1": 0.7774480712166172
+   },
+   "Direito e Justiça": {
+    "projetos": 161,
+    "f1": 0.31353919239904987
+   },
+   "Política, Partidos e Eleições": {
+    "projetos": 100,
+    "f1": 0.8131868131868132
+   },
+   "Turismo": {
+    "projetos": 88,
+    "f1": 0.7295597484276729
+   },
+   "Relações Internacionais e Comércio Exterior": {
+    "projetos": 76,
+    "f1": 0.432
+   },
+   "Estrutura Fundiária": {
+    "projetos": 48,
+    "f1": 0.5045045045045045
+   },
+   "Processo Legislativo e Atuação Parlamentar": {
+    "projetos": 19,
+    "f1": 0.42424242424242425
+   },
+   "Direito Constitucional": {
+    "projetos": 11,
+    "f1": 0.0
+   },
+   "Ciências Exatas e da Terra": {
+    "projetos": 1,
+    "f1": 0.0
+   },
+   "Ciências Sociais e Humanas": {
+    "projetos": 1,
+    "f1": 0.0
+   }
+  }
+ },
+ "treino": 33024,
+ "servidores": {
+  "pares": 963,
+  "f1": 0.7540650406504065,
+  "intervalo": [
+   0.7375418618419403,
+   0.7714153462228192
+  ],
+  "iguais": 0.4205607476635514
+ },
+ "triagem": {
+  "corte": 0.6077774850077208,
+  "automaticos": 0.8744574290484141,
+  "acerto_automatico": 0.9339442535318824,
+  "acerto_revisao": 0.6063829787234043,
+  "acerto_geral": 0.892821368948247,
+  "projetos": 5990,
+  "curva": [
+   [
+    5,
+    0.9899665551839465
+   ],
+   [
+    10,
+    0.993322203672788
+   ],
+   [
+    15,
+    0.9910913140311804
+   ],
+   [
+    20,
+    0.989983305509182
+   ],
+   [
+    25,
+    0.9879759519038076
+   ],
+   [
+    30,
+    0.9872008903728436
+   ],
+   [
+    35,
+    0.9852099236641222
+   ],
+   [
+    40,
+    0.9820534223706177
+   ],
+   [
+    45,
+    0.9818181818181818
+   ],
+   [
+    50,
+    0.9799666110183639
+   ],
+   [
+    55,
+    0.974802671523983
+   ],
+   [
+    60,
+    0.9735670562047858
+   ],
+   [
+    65,
+    0.9689185717955304
+   ],
+   [
+    70,
+    0.9639875983782494
+   ],
+   [
+    75,
+    0.9556990204808549
+   ],
+   [
+    80,
+    0.948873121869783
+   ],
+   [
+    85,
+    0.9402867805932037
+   ],
+   [
+    90,
+    0.927286217770358
+   ],
+   [
+    95,
+    0.9140597539543058
+   ],
+   [
+    100,
+    0.892821368948247
+   ]
+  ]
+ },
+ "llm": {
+  "claude-haiku-5-5": {
+   "projetos": 600,
+   "f1": 0.6973584905660377,
+   "intervalo": [
+    0.6773946086542375,
+    0.7158744659254538
+   ],
+   "simples": 0.6561414587938111,
+   "simples_intervalo": [
+    0.6361882791226664,
+    0.6753416071464523
+   ],
+   "so_os_inseguros": 0.6755009696186167,
+   "parte_insegura": 0.13666666666666666,
+   "contra_simples": {
+    "valor": 0.041217031772226576,
+    "intervalo": [
+     0.020779086911233962,
+     0.061711019799094394
+    ]
+   },
+   "temas_por_projeto": 1.9066666666666667,
+   "temas_da_camara": 2.51,
+   "segundos": 0.5104166666666666,
+   "entrada": 371.375,
+   "saida": 139.875,
+   "juntos": {
+    "f1": 0.7150623600895427,
+    "intervalo": [
+     0.6972923026802582,
+     0.731986070941012
+    ],
+    "peso": 4.0,
+    "sobra": 0.5,
+    "contra_llm": {
+     "valor": 0.017703869523505,
+     "intervalo": [
+      0.0035451765124160485,
+      0.031783926902296575
+     ]
+    },
+    "contra_simples": {
+     "valor": 0.058920901295731576,
+     "intervalo": [
+      0.04594707875050541,
+      0.0724810259962635
+     ]
+    }
+   }
+  },
+  "claude-sonnet-5-6": {
+   "projetos": 600,
+   "f1": 0.7159831353008815,
+   "intervalo": [
+    0.6964490263459335,
+    0.7345425482323398
+   ],
+   "simples": 0.6561414587938111,
+   "simples_intervalo": [
+    0.6361882791226664,
+    0.6753416071464523
+   ],
+   "so_os_inseguros": 0.679196370706416,
+   "parte_insegura": 0.13666666666666666,
+   "contra_simples": {
+    "valor": 0.059841676507070396,
+    "intervalo": [
+     0.040490048327153555,
+     0.07987238433706223
+    ]
+   },
+   "temas_por_projeto": 1.8383333333333334,
+   "temas_da_camara": 2.51,
+   "segundos": 0.25833333333333336,
+   "entrada": 370.5416666666667,
+   "saida": 41.166666666666664,
+   "juntos": {
+    "f1": 0.7199480181936322,
+    "intervalo": [
+     0.7019193419926859,
+     0.7364076100800183
+    ],
+    "peso": 4.5,
+    "sobra": 0.5,
+    "contra_llm": {
+     "valor": 0.003964882892750654,
+     "intervalo": [
+      -0.009902783699643236,
+      0.017623086683717298
+     ]
+    },
+    "contra_simples": {
+     "valor": 0.06380655939982105,
+     "intervalo": [
+      0.05073494016197598,
+      0.07726990365839395
+     ]
+    }
+   }
+  },
+  "gemini-4-hydrogen-medium": {
+   "projetos": 600,
+   "f1": 0.7215411558669002,
+   "intervalo": [
+    0.7027565337054227,
+    0.7391341932768055
+   ],
+   "simples": 0.6561414587938111,
+   "simples_intervalo": [
+    0.6361882791226664,
+    0.6753416071464523
+   ],
+   "so_os_inseguros": 0.6786401539448365,
+   "parte_insegura": 0.13666666666666666,
+   "contra_simples": {
+    "valor": 0.06539969707308901,
+    "intervalo": [
+     0.04603185663536019,
+     0.08464995555636097
+    ]
+   },
+   "temas_por_projeto": 2.2483333333333335,
+   "temas_da_camara": 2.51,
+   "segundos": 2.347916666666667,
+   "entrada": null,
+   "saida": null,
+   "juntos": {
+    "f1": 0.7330595482546202,
+    "intervalo": [
+     0.7146738216103926,
+     0.7500912120003752
+    ],
+    "peso": 5.5,
+    "sobra": 1.75,
+    "contra_llm": {
+     "valor": 0.011518392387720011,
+     "intervalo": [
+      0.005496954881707183,
+      0.018017310541391073
+     ]
+    },
+    "contra_simples": {
+     "valor": 0.07691808946080902,
+     "intervalo": [
+      0.05946550482005557,
+      0.09514724576663841
+     ]
+    }
+   }
+  }
+ }
+}

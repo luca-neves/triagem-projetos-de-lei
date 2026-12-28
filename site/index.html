@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobre o que é este projeto de lei?</title>
+<meta name="description" content="Classificador de temas dos projetos de lei da Câmara: um modelo simples que roda no navegador, comparado com três LLMs.">
+<!-- DIREÇÃO
+Assunto e leitor: triagem de projetos de lei por tema; quem lê decide se vale usar LLM ou modelo simples.
+Regime: bancada. Referência: folha do Diário da Câmara (coluna de texto, fio fino, título em serifa egípcia) e o verde do plenário.
+Paleta: tinta #17211c, verde #0f6b47 (previsto e certo), ocre #9a5b00 (revisão e erro), cinzas; fundo branco.
+Tipografia: Zilla Slab nos títulos e números, Libre Franklin no texto.
+Ordem de leitura: classificar um projeto → por que esse tema → quem acerta mais → onde dá para automatizar → temas difíceis.
+Motion: nenhum. Recusado: cartões, medidor redondo, nuvem de palavras. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Zilla+Slab:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#17211c;--meio:#55615b;--fio:#d5dbd8;--verde:#0f6b47;--claro:#e3efe9;--ocre:#9a5b00;--cinza:#8a958f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font:400 15px/1.5 'Libre Franklin',Arial,sans-serif}
+main{max-width:1760px;margin:0 auto;padding:26px 32px 30px}
+h1,h2{font-family:'Zilla Slab',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:34px}h2{font-size:21px}
+header{display:flex;justify-content:space-between;align-items:end;gap:40px;padding-bottom:14px;border-bottom:2px solid var(--tinta)}
+header p{margin:0;max-width:640px;color:var(--meio)}
+.leg{margin:4px 0 0;color:var(--meio);font-size:14px}
+.usar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:20px 0 24px;border-bottom:1px solid var(--fio)}
+textarea{width:100%;height:auto;min-height:132px;field-sizing:content;margin-top:10px;padding:12px 14px;font:inherit;font-size:16px;color:inherit;border:1px solid var(--cinza);border-radius:0;resize:vertical;background:#fff}
+button{font:inherit;font-weight:500;color:inherit;background:#fff;border:1px solid var(--cinza);padding:9px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--tinta)}button.cheio{background:var(--tinta);border-color:var(--tinta);color:#fff}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+#porque{font-size:16px;line-height:1.75;min-height:84px}#porque mark{color:inherit;padding:2px 1px}
+#origem{color:var(--meio);font-size:14px;margin-top:10px;min-height:21px}
+.decisao{display:flex;align-items:baseline;gap:12px;margin:10px 0 8px;min-height:32px}
+.decisao b{font:600 22px 'Zilla Slab',Georgia,serif}.decisao.auto b{color:var(--verde)}.decisao.rev b{color:var(--ocre)}
+.decisao span{color:var(--meio)}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--meio);text-align:left;font-size:14px;padding:6px 8px 6px 0;border-bottom:1px solid var(--tinta)}
+#temas td{padding:0 8px 0 0;height:38px;border-bottom:1px solid var(--fio)}
+#temas button{border:0;padding:0;min-height:37px;text-align:left;width:100%;font-weight:400;background:none}
+#temas tr.vale button{font-weight:600}#temas tr.olho{background:var(--claro)}#temas td:first-child{padding-left:8px}
+.trilho{position:relative;height:12px;background:#eef1ef}.trilho i{position:absolute;inset:0 auto 0 0;background:#b4bfb9}.vale .trilho i{background:var(--verde)}
+.trilho u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tinta)}
+.num{text-align:right;font-variant-numeric:tabular-nums}.c{text-align:center}
+.provas{display:grid;grid-template-columns:1.05fr .95fr 1.15fr;gap:48px;padding-top:20px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:400 14px 'Libre Franklin',Arial,sans-serif;fill:var(--meio)}
+svg .f{fill:var(--tinta);font-weight:600}svg .n{fill:var(--tinta)}
+footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--fio);color:var(--meio);font-size:14px}footer p{margin:0 0 4px;max-width:1500px}a{color:var(--verde)}
+@media(max-width:1100px){.usar,.provas{grid-template-columns:minmax(0,1fr);gap:30px}header{display:block}header p{margin-top:8px}}
+@media(max-width:600px){main{padding:18px 16px}h1{font-size:27px}.esconde{display:none}.usar{gap:20px}}
+</style>
+</head>
+<body><main>
+<header><h1>Sobre o que é este projeto de lei?</h1><p id="sub"></p></header>
+<section class="usar">
+ <div><h2 id="lt">Ementa</h2>
+  <textarea id="txt" aria-labelledby="lt" spellcheck="false"></textarea>
+  <div class="acoes"><button class="cheio" id="sorteia">Sortear um projeto de 2026</button><button id="limpa">Escrever a minha</button></div>
+  <div id="porque" aria-live="polite"></div><div id="origem"></div></div>
+ <div><h2>Temas</h2><div class="decisao" id="dec" aria-live="polite"><b></b><span></span></div>
+  <table id="temas"><thead><tr><th style="padding-left:8px">Tema (clique para ver o porquê)</th><th style="width:34%">Chance e corte</th><th class="num" style="width:58px"></th><th class="c real" style="width:74px">Câmara</th><th class="c real esconde" style="width:84px">Sonnet 5.6</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="provas">
+ <div><h2>Quem acerta mais</h2><p class="leg" id="l1"></p><svg id="g1" role="img"></svg></div>
+ <div><h2>Quanto dá para automatizar</h2><p class="leg" id="l2"></p><svg id="g2" role="img"></svg></div>
+ <div><h2>Temas fáceis e difíceis</h2><p class="leg" id="l3"></p><svg id="g3" role="img"></svg></div>
+</section>
+<footer id="pe"></footer>
+</main>
+<script src="dados.js"></script>
+<script>
+const M=D.modelo,A=D.medidas,$=s=>document.querySelector(s),nt=M.temas.length,N=M.termos.length;
+const v=(x,c=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c}),pc=(x,c=0)=>v(x*100,c)+'%';
+const indice=new Map(M.termos.map((t,i)=>[t,i])),P=new Int16Array(Uint8Array.from(atob(M.pesos),c=>c.charCodeAt(0)).buffer);
+// mesma regra de palavras do Python (triagem/classico.py)
+const limpa=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\d[\d.,/]*/g,' 0 ');
+const palavras=s=>limpa(s).match(/[a-z0]+/g)||[];
+function classificar(texto){
+  const p=palavras(texto),conta=new Map();
+  p.concat(p.slice(1).map((b,i)=>p[i]+' '+b)).forEach(t=>{const i=indice.get(t);if(i!==undefined)conta.set(i,(conta.get(i)||0)+1)});
+  const x=[...conta].map(([i,n])=>[i,(1+Math.log(n))*M.idf[i]]),norma=Math.hypot(...x.map(t=>t[1]))||1;
+  const chance=M.temas.map((_,k)=>{let s=M.base[k];for(const[i,w]of x)s+=w/norma*P[k*N+i]*M.escala;return 1/(1+Math.exp(-s))});
+  const melhor=chance.indexOf(Math.max(...chance)),vale=chance.map((c,k)=>c>=M.cortes[k]||k===melhor);
+  // quanto cada palavra empurrou o tema k; o peso de um par vai para as palavras com mais de 3 letras ("de", "para" não explicam nada)
+  const porque=k=>{const f=new Map();for(const[i,w]of x){const par=M.termos[i].split(' '),uteis=par.filter(q=>q.length>3&&q!=='para'),ps=uteis.length?uteis:par,g=w/norma*P[k*N+i]*M.escala/ps.length;ps.forEach(q=>f.set(q,(f.get(q)||0)+g))}return f};
+  return{chance,vale,melhor,porque,temas:M.temas.filter((_,k)=>vale[k])};
+}
+const pct=q=>q>=.995?'>99%':pc(q);
+let atual=null,r=null,olho=null;
+function pintar(){
+  const texto=$('#txt').value,vazio=!palavras(texto).length;r=classificar(texto);
+  const ordem=M.temas.map((_,k)=>k).sort((a,b)=>r.vale[b]-r.vale[a]||r.chance[b]-r.chance[a]).slice(0,Math.max(6,r.temas.length));
+  if(olho===null||!ordem.includes(olho))olho=r.melhor;
+  const auto=r.chance[r.melhor]>=A.triagem.corte,d=$('#dec');d.className='decisao '+(vazio?'':auto?'auto':'rev');
+  d.children[0].textContent=vazio?'Sem texto':auto?'Encaminha sozinho':'Vai para uma pessoa';
+  d.children[1].textContent=vazio?'Escreva uma ementa ou sorteie um projeto.':`${pct(r.chance[r.melhor])} de chance no tema principal; o mínimo é ${pc(A.triagem.corte)}.`;
+  const extra=atual?[...new Set([...atual.camara,...atual.llm])].filter(t=>!ordem.some(k=>M.temas[k]===t)):[];
+  const linha=(nome,k)=>{const s=k>=0;return`<tr class="${s&&r.vale[k]?'vale':''} ${k===olho&&!vazio?'olho':''}"><td>${s?`<button data-k="${k}">${nome}</button>`:nome}</td><td>${s?`<div class="trilho"><i style="width:${vazio?0:r.chance[k]*100}%"></i><u style="left:${M.cortes[k]*100}%"></u></div>`:'sem modelo: poucos exemplos'}</td><td class="num">${s&&!vazio?pct(r.chance[k]):''}</td>${atual?`<td class="c">${atual.camara.includes(nome)?'sim':'–'}</td><td class="c esconde">${atual.llm.includes(nome)?'sim':'–'}</td>`:''}</tr>`};
+  $('#temas tbody').innerHTML=ordem.map(k=>linha(M.temas[k],k)).join('')+extra.map(t=>linha(t,M.temas.indexOf(t))).join('');
+  document.querySelectorAll('.real').forEach(e=>e.style.display=atual?'':'none');
+  const f=r.porque(olho),max=Math.max(.3,...f.values()),caixa=$('#porque');caixa.textContent='';
+  if(!vazio){const b=document.createElement('b');b.textContent=`O que pesou para ${M.temas[olho]}: `;caixa.append(b);
+    texto.split(/(\s+)/).forEach(t=>{const g=Math.max(0,...palavras(t).map(q=>f.get(q)||0));if(g/max<.12){caixa.append(t);return}
+      const m=document.createElement('mark');m.textContent=t;m.style.background=`rgba(15,107,71,${(.1+.32*g/max).toFixed(2)})`;caixa.append(m)})}
+  $('#origem').innerHTML=atual?`Apresentado em ${atual.data}. <a href="https://www.camara.leg.br/propostas-legislativas/${atual.id}">Ver na Câmara</a>`:'';
+}
+function abrir(a){atual=a;olho=null;$('#txt').value=a.ementa;pintar()}
+$('#txt').addEventListener('input',()=>{atual=null;olho=null;pintar()});
+$('#sorteia').onclick=()=>abrir(D.amostra[Math.floor(Math.random()*D.amostra.length)]);
+$('#limpa').onclick=()=>{atual=null;$('#txt').value='';pintar();$('#txt').focus()};
+$('#temas').addEventListener('click',e=>{const b=e.target.closest('button');if(b){olho=+b.dataset.k;pintar();$(`#temas [data-k="${olho}"]`).focus()}});
+
+const NOMES={'claude-haiku-5-5':'Claude Haiku 5.5','claude-sonnet-5-6':'Claude Sonnet 5.6','gemini-4-hydrogen-medium':'Gemini 4 Hydrogen (médio)'},L=Object.entries(A.llm);
+$('#sub').textContent=`Um modelo simples, treinado em ${v(A.treino)} projetos, marca os temas da ementa aqui no seu navegador. Embaixo, a comparação dele com três LLMs em projetos de 2026.`;
+const txt=(x,y,t,c='',a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+function desenhar(){const larg=id=>Math.round($(id).parentElement.clientWidth);
+{ // quem acerta mais
+  const linhas=[['Modelo simples',L[0][1].simples,L[0][1].simples_intervalo,0],...L.map(([m,x])=>[NOMES[m]||m,x.f1,x.intervalo,1]),...L.filter(x=>x[1].juntos).map(([m,x])=>[(NOMES[m]||m).replace('Claude ','').replace(' (médio)','')+' + simples',x.juntos.f1,x.juntos.intervalo,2])];
+  const W=larg('#g1'),fino=W<460,x0=fino?18:212,x=q=>x0+(q-.6)/.2*(W-x0-20),alt=fino?46:36,H=linhas.length*alt+58,s=A.servidores;
+  let g=`<rect x="${x(s.intervalo[0])}" y="26" width="${x(s.intervalo[1])-x(s.intervalo[0])}" height="${H-40}" fill="#e9edeb"/><line x1="${x(s.f1)}" x2="${x(s.f1)}" y1="26" y2="${H-14}" stroke="#55615b" stroke-width="1.5"/>`+txt(W-10,H+4,`Câmara contra ela mesma: ${pc(s.f1)}`,'n','end');
+  (fino?[.6,.7,.8]:[.6,.65,.7,.75,.8]).forEach(q=>g+=txt(x(q),16,pc(q),'','middle')+`<line x1="${x(q)}" x2="${x(q)}" y1="26" y2="${H-14}" stroke="#e4e9e6"/>`);
+  linhas.forEach(([n,f,i,t],k)=>{const y=(fino?66:50)+k*alt,c=t===0?'#0f6b47':t===1?'#17211c':'#8a958f';g+=txt(0,fino?y-14:y+5,n,'n')+`<line x1="${x(i[0])}" x2="${x(i[1])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2"/><circle cx="${x(f)}" cy="${y}" r="6" fill="${c}"/>`+(fino?txt(W,y-14,pc(f,1),'f','end'):txt(x(f),y-10,pc(f,1),'f','middle'))});
+  $('#g1').setAttribute('viewBox',`0 0 ${W} ${H+8}`);$('#g1').innerHTML=g;$('#g1').setAttribute('aria-label',linhas.map(l=>`${l[0]} ${pc(l[1],1)}`).join('; '));
+  $('#l1').textContent=`Nota F1 nos mesmos ${v(L[0][1].projetos)} projetos de 2026. 100% seria marcar exatamente os temas da Câmara. Traço: margem de 95%.`;
+}
+{ // automação
+  const t=A.triagem,W=larg('#g2'),H=300,x=q=>50+q*(W-76),y=q=>H-34-(q-.85)/.15*(H-70);let g='';
+  [.85,.9,.95,1].forEach(q=>g+=`<line x1="50" x2="${W-26}" y1="${y(q)}" y2="${y(q)}" stroke="${q===.95?'#17211c':'#e4e9e6'}" ${q===.95?'stroke-dasharray="4 4"':''}/>`+txt(43,y(q)+5,pc(q),'','end'));
+  [0,.25,.5,.75,1].forEach(q=>g+=txt(x(q),H-10,pc(q),'','middle'));
+  g+=`<polyline points="${t.curva.map(([a,b])=>x(a/100)+','+y(b)).join(' ')}" fill="none" stroke="#0f6b47" stroke-width="2.5"/>`+txt(56,y(.95)+18,'acerto pedido: 95%','n');
+  g+=`<circle cx="${x(t.automaticos)}" cy="${y(t.acerto_automatico)}" r="7" fill="#9a5b00" stroke="#fff" stroke-width="2"/>`+txt(x(t.automaticos)-6,y(t.acerto_automatico)+30,`regra: ${pc(t.automaticos)} sozinhos, ${pc(t.acerto_automatico,1)} certos`,'f','end');
+  g+=txt(W-26,H+10,'parte dos projetos encaminhada sozinha','','end');
+  $('#g2').setAttribute('viewBox',`0 0 ${W} ${H+16}`);$('#g2').innerHTML=g;$('#g2').setAttribute('aria-label',`${pc(t.automaticos)} encaminhados sozinhos com ${pc(t.acerto_automatico,1)} de acerto`);
+  $('#l2').textContent=`Acerto do tema principal, do projeto mais seguro ao menos seguro. A regra foi escolhida em 2025 para acertar 95%; em 2026 acertou ${pc(t.acerto_automatico,1)}. Nos que vão para uma pessoa, o modelo acertaria ${pc(t.acerto_revisao)}.`;
+}
+{ // temas
+  const T=Object.entries(A.prova.por_tema).filter(e=>e[1].projetos>=40).sort((a,b)=>b[1].f1-a[1].f1),W=larg('#g3'),fino=W<460,meio=fino?T.length:Math.ceil(T.length/2),col=W/2+6,barra=(fino?W:col)-152-(fino?46:58),alt=22;let g='';
+  const curto={'Meio Ambiente e Desenvolvimento Sustentável':'Meio Ambiente','Agricultura, Pecuária, Pesca e Extrativismo':'Agricultura e Pesca','Direito Penal e Processual Penal':'Direito Penal','Direito Civil e Processual Civil':'Direito Civil','Energia, Recursos Hídricos e Minerais':'Energia e Recursos','Viação, Transporte e Mobilidade':'Transporte','Homenagens e Datas Comemorativas':'Homenagens e Datas','Política, Partidos e Eleições':'Política e Eleições','Relações Internacionais e Comércio Exterior':'Rel. Internacionais','Previdência e Assistência Social':'Previdência e Assist.','Finanças Públicas e Orçamento':'Finanças Públicas','Ciência, Tecnologia e Inovação':'Ciência e Tecnologia','Cidades e Desenvolvimento Urbano':'Cidades','Indústria, Comércio e Serviços':'Indústria e Comércio','Direito e Defesa do Consumidor':'Consumidor','Direitos Humanos e Minorias':'Direitos Humanos','Arte, Cultura e Religião':'Cultura e Religião'};
+  T.forEach(([n,q],i)=>{const c=i>=meio?1:0,X=c*col,Y=(i-c*meio)*alt+6,b=q.f1*barra;g+=`<g><title>${n}: ${v(q.projetos)} projetos em 2026</title>`+txt(X,Y+12,curto[n]||n,'n')+`<rect x="${X+152}" y="${Y+1}" width="${b}" height="13" fill="${Math.round(q.f1*100)<60?'#9a5b00':'#0f6b47'}"/>`+txt(X+158+b,Y+12,pc(q.f1),'f')+'</g>'});
+  $('#g3').setAttribute('viewBox',`0 0 ${W} ${meio*alt+8}`);$('#g3').innerHTML=g;$('#g3').setAttribute('aria-label','Nota do modelo simples por tema');
+  $('#l3').textContent=`Nota F1 do modelo simples nos ${v(A.prova.projetos)} projetos de 2026, temas com 40 projetos ou mais. Em ocre, abaixo de 60%.`;
+}
+}
+desenhar();let antes=innerWidth;addEventListener('resize',()=>{if(innerWidth!==antes){antes=innerWidth;desenhar()}});document.fonts.ready.then(desenhar);
+$('#pe').innerHTML=`<p><b>Câmara contra ela mesma:</b> ${v(A.servidores.pares)} pares de projetos diferentes com a mesma ementa. Os temas marcados num e no outro concordam em ${pc(A.servidores.f1)}, e são idênticos em ${pc(A.servidores.iguais)} dos pares. Nem a própria classificação oficial chegaria a 100%.</p><p>Os LLMs receberam a lista de temas e 40 projetos já classificados, sem treino. O simples somado ao LLM foi regulado em 600 projetos de 2025. Fonte: <a href="https://dadosabertos.camara.leg.br/">Dados Abertos da Câmara dos Deputados</a>, projetos de lei de 2019 a ${A.prova.ate.split('-').reverse().join('/')}.</p>`;
+abrir(D.amostra.find(a=>classificar(a.ementa).temas.length===2&&a.ementa.length>150&&a.ementa.length<330)||D.amostra[0]);
+</script></body></html>
